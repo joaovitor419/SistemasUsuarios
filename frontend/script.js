@@ -1,25 +1,23 @@
 async function Login(event) {
     event.preventDefault();
- 
-    const email = document.getElementById("email").values
-    const senha = document.getElementById("senha").values
- 
+
+    const email = document.getElementById("email").value;
+    const senha = document.getElementById("senha").value;
+
     try {
-        const resposta = await fetch("172.30.0.245:5000/login", {
+        const resposta = await fetch("http://172.30.0.245:5000/login", {
             method: "POST",
-            headers: {"Content=Type": "application/json" },
-            body: JSON.stringify({email, senha})
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, senha })
         });
- 
+
         if (resposta.ok) {
-            window.alert("Usuario logado");
+            window.alert("Usuário logado");
+            // Aqui você pode fazer algo após login, como salvar token, redirecionar, etc.
         } else {
-            window.alert("Usuario ou senha inválidos");
+            window.alert("Usuário ou senha inválidos");
         }
     } catch (err) {
-        if (err) {
-            console.log(err);
-        }
+        console.error(err);
     }
 }
- 
